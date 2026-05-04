@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dart Challenge</title>
+<style>
+    body{
+        font-family:Arial, sans-serif;
+        background:#111827;
+        color:white;
+        margin:0;
+        padding:20px;
+    }
+    .container{
+        max-width:700px;
+        margin:auto;
+    }
+    h1{
+        text-align:center;
+        margin-bottom:20px;
+    }
+    .score-total{
+        position:sticky;
+        top:10px;
+        background:#10b981;
+        color:black;
+        text-align:center;
+        padding:15px;
+        font-size:28px;
+        font-weight:bold;
+        border-radius:14px;
+        margin-bottom:20px;
+        z-index:10;
+    }
+    .target{
+        background:#1f2937;
+        border-radius:14px;
+        padding:15px;
+        margin-bottom:12px;
+    }
+    .target-header{
+        display:flex;
+        justify-content:space-between;
+        margin-bottom:10px;
+        font-size:20px;
+        font-weight:bold;
+    }
+    .throws{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:8px;
+    }
+    button{
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+        background:#374151;
+        color:white;
+        margin-bottom:6px;
+    }
+    button.active{
+        background:#10b981;
+        color:black;
+    }
+    .negative{ color:#f87171; }
+    .positive{ color:#34d399; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🎯 Dart Challenge</h1>
+    <div class="score-total" id="totalScore">Score : 0</div>
+    <div id="game"></div>
+</div>
+
+<script>
+const targets = [...Array(20)].map((_,i)=>i+1).concat(["Bull"]);
+const state = {};
+
+function baseValue(target){
+    return target === "Bull" ? 25 : target;
+}
+
+function penaltyValue(target){
+    return target === "Bull" ? 50 : baseValue(target)*3;
+}
+
+function createGame(){
+    const game = document.getElementById("game");
+
+    targets.forEach(target=>{
+        state[target] = ["","",""];
+
+        const targetDiv = document.createElement("div");
+        targetDiv.className = "target";
+
+        targetDiv.innerHTML = `
+            <div class="target-header">
+                <span>${target}</span>
+                <span id="score-${target}" class="positive">0</span>
+            </div>
+            <div class="throws" id="throws-${target}"></div>
+        `;
+
+        const throwsContainer = targetDiv.querySelector(`#throws-${target}`);
+
+        for(let i=0;i<3;i++){
+            const throwCol = document.createElement("div");
+
+            ["S","D","T","M"].forEach(val=>{
+                const btn = document.createElement("button");
+                btn.textContent = val;
+                btn.onclick = ()=>{
+                    state[target][i] = val==="M" ? "" : val;
+                    render();
+                };
+                btn.id = `btn-${target}-${i}-${val}`;
+                throwCol.appendChild(btn);
+            });
+
+            throwsContainer.appendChild(throw
